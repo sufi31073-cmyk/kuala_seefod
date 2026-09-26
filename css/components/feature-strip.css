@@ -1,0 +1,93 @@
+/* ============================================
+   BITEHUB — Feature Strip
+   ============================================ */
+
+.features {
+  background: var(--color-white);
+  border-top: 1px solid var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-neutral-200);
+  padding-block: var(--space-8);
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4);
+  position: relative;
+}
+
+/* Dividers between items */
+.features__grid > *:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 60%;
+  background: var(--color-neutral-200);
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4);
+  position: relative;
+  transition: transform var(--transition-fast);
+}
+.feature-item:hover { transform: translateY(-2px); }
+
+.feature-item__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.feature-item:hover .feature-item__icon {
+  background: var(--color-primary);
+  color: var(--color-white);
+  transform: scale(1.08);
+}
+.feature-item__icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feature-item__body { flex: 1; }
+
+.feature-item__title {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-neutral-900);
+  margin-bottom: var(--space-1);
+  line-height: var(--lh-snug);
+}
+
+.feature-item__desc {
+  font-size: var(--text-xs);
+  color: var(--color-neutral-500);
+  line-height: var(--lh-normal);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1023px) {
+  .features__grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .features__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 380px) {
+  .features__grid { grid-template-columns: 1fr; }
+}

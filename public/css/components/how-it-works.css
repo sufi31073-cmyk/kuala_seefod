@@ -1,0 +1,151 @@
+/* ============================================
+   BITEHUB — How It Works
+   ============================================ */
+
+.how-it-works {
+  background: var(--color-white);
+}
+
+.how-it-works__subtitle {
+  text-align: center;
+  color: var(--color-neutral-500);
+  margin-top: var(--space-3);
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+.hiw__steps {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: var(--space-14);
+  position: relative;
+  list-style: none;
+}
+
+/* Connecting line between steps */
+.hiw__steps::before {
+  content: '';
+  position: absolute;
+  top: 36px; /* center of icon */
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-primary),
+    rgba(232,84,26,0.3)
+  );
+  z-index: 0;
+}
+
+.hiw__step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  padding-inline: var(--space-4);
+  position: relative;
+  z-index: 1;
+}
+
+/* Step Number Badge */
+.hiw__step-number {
+  position: absolute;
+  top: -10px;
+  right: calc(50% - 36px);
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Icon Circle */
+.hiw__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-primary);
+  background: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  font-size: 28px;
+  position: relative;
+  z-index: 1;
+  transition:
+    background var(--transition-normal),
+    color var(--transition-normal),
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+  box-shadow: 0 0 0 8px var(--color-primary-light);
+}
+.hiw__step:hover .hiw__icon {
+  background: var(--color-primary);
+  color: var(--color-white);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 8px rgba(232,84,26,0.15), var(--shadow-primary);
+}
+
+.hiw__icon svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hiw__step-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+  color: var(--color-neutral-900);
+  margin-bottom: var(--space-1);
+}
+
+.hiw__step-desc {
+  font-size: var(--text-sm);
+  color: var(--color-neutral-500);
+  line-height: var(--lh-relaxed);
+  max-width: 180px;
+}
+
+/* Arrow separator */
+.hiw__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  font-size: var(--text-2xl);
+  padding-top: 16px;
+  flex-shrink: 0;
+  opacity: 0.5;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+  .hiw__steps {
+    flex-wrap: wrap;
+    gap: var(--space-8);
+  }
+  .hiw__steps::before { display: none; }
+  .hiw__step { flex: calc(50% - var(--space-4)); min-width: 140px; }
+  .hiw__arrow { display: none; }
+}
+@media (max-width: 480px) {
+  .hiw__step { flex: 1 1 100%; }
+}

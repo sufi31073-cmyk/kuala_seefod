@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumen Flow Transaksi & Integrasi Midtrans - Kuala Seafood</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 20px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Header */
+        .doc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 3px solid #0284c7;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .doc-title h1 {
+            font-size: 22px;
+            color: #0369a1;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .doc-title p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        .merchant-badge {
+            background-color: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            color: #0369a1;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-align: right;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Meta Table */
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .meta-table td {
+            padding: 10px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .meta-table tr:last-child td {
+            border-bottom: none;
+        }
+        .meta-label {
+            font-weight: 700;
+            color: #475569;
+            width: 220px;
+            background-color: #f1f5f9;
+        }
+
+        /* Sections */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 30px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .section-num {
+            background-color: #0284c7;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Step Card */
+        .step-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            background: #ffffff;
+            page-break-inside: avoid;
+        }
+        .step-header {
+            background-color: #0369a1;
+            color: white;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .step-body {
+            padding: 18px 20px;
+        }
+        .step-desc {
+            font-size: 13px;
+            color: #334155;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .step-desc ul {
+            margin-left: 20px;
+            margin-top: 5px;
+        }
+        .step-desc li {
+            margin-bottom: 4px;
+        }
+
+        /* Mockup UI Window */
+        .mockup-window {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f8fafc;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .mockup-bar {
+            background-color: #e2e8f0;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: #64748b;
+        }
+        .mockup-dots {
+            display: flex;
+            gap: 5px;
+        }
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+        .mockup-url {
+            background: white;
+            padding: 3px 12px;
+            border-radius: 4px;
+            flex-grow: 1;
+            font-family: monospace;
+            border: 1px solid #cbd5e1;
+        }
+        .mockup-content {
+            padding: 20px;
+            background-color: #ffffff;
+        }
+
+        /* UI Element components inside mockup */
+        .ui-header {
+            background: #0284c7;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .ui-badge {
+            background: #f59e0b;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .ui-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .ui-card {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            border-radius: 6px;
+            background: #f8fafc;
+        }
+        .ui-card-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: #0f172a;
+        }
+        .ui-card-price {
+            color: #0284c7;
+            font-weight: 700;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        .btn-ui {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            display: inline-block;
+        }
+        .btn-ui-success {
+            background: #10b981;
+        }
+
+        /* Snap Modal Simulation */
+        .snap-modal-overlay {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .snap-box {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+        }
+        .snap-head {
+            background: #0369a1;
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .snap-body {
+            padding: 16px;
+        }
+        .payment-method-item {
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            background: #f8fafc;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 0; width: 100%; }
+            .step-card { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Dokumen -->
+        <div class="doc-header">
+            <div class="doc-title">
+                <h1>DOKUMEN FLOW TRANSAKSI &amp; INTEGRASI MIDTRANS</h1>
+                <p>Lampiran Verifikasi Onboarding Merchant — Sistem Pemesanan Restoran</p>
+            </div>
+            <div class="merchant-badge">
+                MERCHANT: KUALA SEAFOOD<br>
+                KATEGORI: FOOD &amp; BEVERAGE
+            </div>
+        </div>
+
+        <!-- Meta Identitas -->
+        <table class="meta-table">
+            <tr>
+                <td class="meta-label">Nama Restoran / Platform</td>
+                <td><strong>Kuala Seafood</strong> (Sistem Pemesanan Menu &amp; Reservasi Meja Berbasis Web)</td>
+            </tr>
+            <tr>
+                <td class="meta-label">Kategori Industri Registered</td>
+                <td><strong>Food &amp; Beverage / Restaurant &amp; Catering</strong></td>
+            </tr>
+            <tr>
+                <td class="meta-label">Metode Transaksi</td>
+                <td>Digital Contactless Ordering (QR Code Meja &amp; Website Checkout)</td>
+            </tr>
+            <tr>
+                <td class="meta-label">Integrasi Payment Gateway</td>
+                <td><strong>Midtrans Snap Pop-up Modal (Sandbox &amp; Production API)</strong></td>
+            </tr>
+            <tr>
+                <td class="meta-label">Tanggal Penyusunan</td>
+                <td>September 2026</td>
+            </tr>
+        </table>
+
+        <!-- Section 1: Alur Ringkas -->
+        <div class="section-header">
+            <div class="section-num">1</div>
+            <div>Ringkasan Proses Pemesanan &amp; Pembayaran (End-to-End Flow)</div>
+        </div>
+        <p style="font-size: 13px; color: #475569; margin-bottom: 20px; line-height: 1.6;">
+            Aplikasi web <strong>Kuala Seafood</strong> adalah platform sistem pemesanan makanan dan minuman untuk restoran. Pelanggan dapat memesan makanan langsung di meja restoran dengan memindai QR Code atau memesan melalui website, lalu menyelesaikan pembayaran secara aman via Midtrans Payment Gateway sebelum pesanan diproses oleh tim dapur.
+        </p>
+
+        <!-- Section 2: Step-by-Step Flow Transaksi dengan Screenshot UI -->
+        <div class="section-header">
+            <div class="section-num">2</div>
+            <div>Step-by-Step Alur Transaksi Pemesanan hingga Pembayaran Checkout</div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="step-card">
+            <div class="step-header">
+                <span>TAHAP 1: Pemindaian QR Code Meja &amp; Membuka Katalog Menu Digital</span>
+                <span style="font-size: 11px; opacity: 0.9;">Langkah 1 dari 5</span>
+            </div>
+            <div class="step-body">
+                <div class="step-desc">
+                    Pelanggan memindai QR Code yang berada di meja makan restoran (misal: <strong>Meja 04</strong>). Sistem mengunci identitas meja pelanggan dan menampilkan katalog menu digital lengkap dengan kategori hidangan (Seafood Utama, Camilan, Minuman, Paket Hemat).
+                </div>
+                <!-- Mockup Browser -->
+                <div class="mockup-window">
+                    <div class="mockup-bar">
+                        <div class="mockup-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                        <div class="mockup-url">https://kualaseafood.com/menu/table/token-meja-04</div>
+                    </div>
+                    <div class="mockup-content">
+                        <div class="ui-header">
+                            <div>
+                                <strong style="font-size: 14px;">🍽️ Kuala Seafood — Digital Menu</strong>
+                                <div style="font-size: 11px; opacity: 0.9;">Sesi Aktif: Meja 04 (Lantai 1 Utama)</div>
+                            </div>
+                            <span class="ui-badge">QR CODE VERIFIED</span>
+                        </div>
+                        <div class="ui-grid">
+                            <div class="ui-card">
+                                <div class="ui-card-title">🦀 Kepiting Saus Padang</div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Kepiting bakau segar dimasak saus padang pedas kental.</div>
+                                <div class="ui-card-price">Rp 125.000</div>
+                                <span class="btn-ui">+ Tambah Ke Keranjang</span>
+                            </div>
+                            <div class="ui-card">
+                                <div class="ui-card-title">🦐 Udang Goreng Mentega</div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Udang windu renyah ditumis mentega &amp; bawang bombay.</div>
+                                <div class="ui-card-price">Rp 85.000</div>
+                                <span class="btn-ui">+ Tambah Ke Keranjang</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-card">
+            <div class="step-header">
+                <span>TAHAP 2: Pemilihan Menu &amp; Pengaturan Keranjang Pesanan (Cart)</span>
+                <span style="font-size: 11px; opacity: 0.9;">Langkah 2 dari 5</span>
+            </div>
+            <div class="step-body">
+                <div class="step-desc">
+                    Pelanggan memilih hidangan yang diinginkan, menambah kuantitas porsi, serta menyisipkan catatan khusus (seperti tingkat kepedasan). Sistem menghitung subtotal pesanan secara real-time.
+                </div>
+                <!-- Mockup Browser -->
+                <div class="mockup-window">
+                    <div class="mockup-bar">
+                        <div class="mockup-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                        <div class="mockup-url">https://kualaseafood.com/cart</div>
+                    </div>
+                    <div class="mockup-content">
+                        <div style="font-weight: 700; font-size: 14px; margin-bottom: 10px; color: #0f172a;">🛒 Keranjang Pesanan (Meja 04)</div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px;">
+                            <tr style="background: #f1f5f9; text-align: left;">
+                                <th style="padding: 6px;">Menu</th>
+                                <th style="padding: 6px;">Qty</th>
+                                <th style="padding: 6px; text-align: right;">Subtotal</th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 8px 6px;">Kepiting Saus Padang <br><small style="color:#64748b;">(Catatan: Pedas Sedang)</small></td>
+                                <td style="padding: 8px 6px;">1</td>
+                                <td style="padding: 8px 6px; text-align: right; font-weight: 600;">Rp 125.000</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                <td style="padding: 8px 6px;">Es Kelapa Muda Batok</td>
+                                <td style="padding: 8px 6px;">2</td>
+                                <td style="padding: 8px 6px; text-align: right; font-weight: 600;">Rp 44.000</td>
+                            </tr>
+                        </table>
+                        <div style="text-align: right;">
+                            <span style="font-size: 13px; font-weight: 700; color: #0369a1;">Subtotal: Rp 169.000</span><br>
+                            <span class="btn-ui btn-ui-success" style="margin-top: 8px; font-size: 12px; padding: 8px 16px;">Lanjut ke Checkout &raquo;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-card">
+            <div class="step-header">
+                <span>TAHAP 3: Halaman Konfirmasi Checkout &amp; Rincian Biaya Transaksi</span>
+                <span style="font-size: 11px; opacity: 0.9;">Langkah 3 dari 5</span>
+            </div>
+            <div class="step-body">
+                <div class="step-desc">
+                    Pelanggan mengisikan nama dan nomor WhatsApp untuk koordinasi pesanan. Sistem menghitung rincian pembayaran termasuk Subtotal, Pajak Restoran (PB1 10%), dan Service Charge (5%). Pelanggan menekan tombol <strong>"Bayar Sekarang via Midtrans"</strong>.
+                </div>
+                <!-- Mockup Browser -->
+                <div class="mockup-window">
+                    <div class="mockup-bar">
+                        <div class="mockup-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                        <div class="mockup-url">https://kualaseafood.com/checkout</div>
+                    </div>
+                    <div class="mockup-content">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                                <div style="font-weight: 700; font-size: 12px; margin-bottom: 8px; color: #0369a1;">📋 Informasi Pemesan</div>
+                                <div style="font-size: 11px; margin-bottom: 4px;">Nama Pemesan: <strong>Bpk. Ahmad</strong></div>
+                                <div style="font-size: 11px; margin-bottom: 4px;">Nomor WhatsApp: <strong>081234567890</strong></div>
+                                <div style="font-size: 11px;">Nomor Meja: <strong>Meja 04 (Lantai 1)</strong></div>
+                            </div>
+                            <div style="background: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                                <div style="font-weight: 700; font-size: 12px; margin-bottom: 8px; color: #0369a1;">💰 Rincian Pembayaran</div>
+                                <div style="display:flex; justify-content:space-between; font-size: 11px; margin-bottom:3px;"><span>Subtotal Makanan:</span> <span>Rp 169.000</span></div>
+                                <div style="display:flex; justify-content:space-between; font-size: 11px; margin-bottom:3px;"><span>Pajak PB1 (10%):</span> <span>Rp 16.900</span></div>
+                                <div style="display:flex; justify-content:space-between; font-size: 11px; margin-bottom:3px;"><span>Service Charge (5%):</span> <span>Rp 8.450</span></div>
+                                <hr style="margin: 6px 0; border: none; border-top: 1px dashed #cbd5e1;">
+                                <div style="display:flex; justify-content:space-between; font-size: 12px; font-weight: 800; color: #0284c7;"><span>TOTAL BAYAR:</span> <span>Rp 194.350</span></div>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 15px;">
+                            <span class="btn-ui" style="background: #0284c7; font-size: 13px; padding: 10px 24px; border-radius: 6px; font-weight: 700;">💳 Bayar Sekarang via Midtrans</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-card">
+            <div class="step-header">
+                <span>TAHAP 4: Pembayaran via Midtrans Snap Modal Payment Gateway</span>
+                <span style="font-size: 11px; opacity: 0.9;">Langkah 4 dari 5</span>
+            </div>
+            <div class="step-body">
+                <div class="step-desc">
+                    Sistem memanggil Midtrans Snap API (`snap.pay(snapToken)`). Popup Midtrans Snap muncul di layar browser pelanggan. Pelanggan dapat memilih saluran pembayaran aman yang didukung Midtrans:
+                    <ul>
+                        <li><strong>E-Wallet &amp; QRIS:</strong> QRIS Instant, GoPay, ShopeePay, OVO</li>
+                        <li><strong>Virtual Account Bank:</strong> BCA, Mandiri, BNI, BRI, Permata Bank</li>
+                        <li><strong>Kartu Kredit / Debit:</strong> Visa, MasterCard, JCB</li>
+                    </ul>
+                </div>
+                <!-- Mockup Pop-up Midtrans -->
+                <div class="snap-modal-overlay">
+                    <div class="snap-box">
+                        <div class="snap-head">
+                            <span>midtrans payment</span>
+                            <span style="font-size: 11px; background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px;">Kuala Seafood</span>
+                        </div>
+                        <div class="snap-body">
+                            <div style="text-align: center; margin-bottom: 12px;">
+                                <div style="font-size: 11px; color: #64748b;">Total Tagihan Pemesanan:</div>
+                                <div style="font-size: 18px; font-weight: 800; color: #0f172a;">Rp 194.350</div>
+                                <div style="font-size: 10px; color: #0284c7; margin-top: 2px;">Order ID: ORD-20260923-KS04</div>
+                            </div>
+                            <div style="font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 8px;">PILIH METODE PEMBAYARAN:</div>
+                            <div class="payment-method-item">
+                                <span>📱 QRIS / GoPay / ShopeePay</span>
+                                <span style="color: #10b981;">&rsaquo;</span>
+                            </div>
+                            <div class="payment-method-item">
+                                <span>🏦 Virtual Account Bank (BCA / Mandiri / BNI / BRI)</span>
+                                <span style="color: #10b981;">&rsaquo;</span>
+                            </div>
+                            <div class="payment-method-item">
+                                <span>💳 Kartu Kredit / Debit</span>
+                                <span style="color: #10b981;">&rsaquo;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step-card">
+            <div class="step-header">
+                <span>TAHAP 5: Notifikasi Webhook Otomatis &amp; Status Pesanan Dapur (Paid)</span>
+                <span style="font-size: 11px; opacity: 0.9;">Langkah 5 dari 5</span>
+            </div>
+            <div class="step-body">
+                <div class="step-desc">
+                    Setelah pembayaran berhasil dilunasi oleh pelanggan, server Midtrans secara otomatis mengirimkan <strong>HTTP Webhook Notification</strong> ke server restoran. Status pembayaran diubah menjadi <strong style="color:#10b981;">"PAID"</strong> dan pesanan secara otomatis masuk ke monitor dapur (Kitchen Display) serta sistem kasir secara real-time.
+                </div>
+                <!-- Mockup Browser -->
+                <div class="mockup-window">
+                    <div class="mockup-bar">
+                        <div class="mockup-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                        <div class="mockup-url">https://kualaseafood.com/orders/track</div>
+                    </div>
+                    <div class="mockup-content">
+                        <div style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px; border-radius: 6px; text-align: center; margin-bottom: 12px;">
+                            <strong style="color: #065f46; font-size: 14px;">✅ Pembayaran Berhasil &amp; Pesanan Diterima Dapur!</strong>
+                            <div style="font-size: 11px; color: #047857; margin-top: 4px;">Status Pembayaran: <strong>LUNAS (Paid via Midtrans)</strong> | Status Pesanan: <strong>Sedang Dimasak 🍳</strong></div>
+                        </div>
+                        <div style="font-size: 11px; color: #475569; text-align: center;">
+                            Pelanggan dapat memantau estimasi waktu masak secara live, dan staf pelayan mengantarkan pesanan ke Meja 04 setelah selesai dimasak.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Konfirmasi Kategori Usaha -->
+        <div class="section-header">
+            <div class="section-num">3</div>
+            <div>Pernyataan &amp; Penjelasan Kategori Usaha Merchandising</div>
+        </div>
+        <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; font-size: 13px; color: #334155; line-height: 1.6;">
+            <strong>Penjelasan Kategori Industri Restoran:</strong><br>
+            Merchant <strong>Kuala Seafood</strong> beroperasi penuh dalam kategori industri <strong>Food &amp; Beverage / Restaurant &amp; Catering</strong>. Sistem web yang dikembangkan berfungsi sebagai sarana pemesanan menu makanan/minuman digital di lokasi restoran (Dine-in QR Code Ordering) serta pemesanan meja reservasi online. Seluruh nilai transaksi pembayaran yang diproses melalui Midtrans Payment Gateway murni merupakan pembayaran atas pembelian produk hidangan makanan &amp; minuman restoran dari menu resmi Kuala Seafood.
+        </div>
+
+        <!-- Footer -->
+        <div class="doc-footer">
+            <div>Dokumen Resmi Lampiran Onboarding Midtrans — Kuala Seafood</div>
+            <div>Halaman 1 dari 1</div>
+        </div>
+    </div>
+</body>
+</html>

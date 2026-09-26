@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BiteHub – Pesan makanan favorit dari restoran terbaik. Pengiriman cepat 30 menit ke pintu Anda. Dapatkan 20% OFF untuk pesanan pertama dengan kode WELCOME20!" />
+  <meta name="keywords" content="pesan makanan online, restoran, food delivery, pizza, burger, sushi, BiteHub, makanan enak" />
+  <meta name="author" content="BiteHub Restaurant" />
+  <meta property="og:title" content="BiteHub Restaurant — Makanan Lezat, Dikirim Cepat" />
+  <meta property="og:description" content="Pesan makanan favorit dari restoran terbaik, dikirim segar & cepat ke pintu Anda." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200" />
+  <meta name="theme-color" content="#E8541A" />
+  <title>BiteHub Restaurant — Makanan Lezat, Dikirim Cepat</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/typography.css" />
+  <link rel="stylesheet" href="css/utilities.css" />
+
+  <!-- Components -->
+  <link rel="stylesheet" href="css/components/header.css" />
+  <link rel="stylesheet" href="css/components/hero.css" />
+  <link rel="stylesheet" href="css/components/feature-strip.css" />
+  <link rel="stylesheet" href="css/components/categories.css" />
+  <link rel="stylesheet" href="css/components/dish-card.css" />
+  <link rel="stylesheet" href="css/components/promo-banner.css" />
+  <link rel="stylesheet" href="css/components/how-it-works.css" />
+  <link rel="stylesheet" href="css/components/footer.css" />
+</head>
+
+<body>
+
+  <!-- =========================================
+       TOPBAR
+  ========================================= -->
+  <div class="topbar" role="note" aria-label="Informasi pengiriman dan dukungan">
+    <div class="container">
+      <div class="topbar__inner">
+        <span class="topbar__item">
+          🚚 <strong>Gratis Ongkir</strong> untuk pesanan di atas Rp 150.000
+        </span>
+        <span class="topbar__item topbar__item--center">
+          🍕 Makanan Enak, Dikirim Cepat
+        </span>
+        <span class="topbar__item topbar__item--right">
+          🎧 <strong>Dukungan 24/7</strong>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       NAVBAR
+  ========================================= -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="container">
+      <div class="navbar__inner">
+
+        <!-- Logo -->
+        <a href="/" class="navbar__logo" aria-label="BiteHub — Beranda">
+          <span class="navbar__logo-icon" aria-hidden="true">🍕</span>
+          <span class="navbar__logo-text">
+            <span class="navbar__logo-name">BiteHub</span>
+            <span class="navbar__logo-tagline">Restaurant</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="navbar__nav" aria-label="Navigasi utama">
+          <ul class="navbar__list" role="list">
+            <li>
+              <a href="#hero" class="navbar__link is-active" aria-current="page">Beranda</a>
+            </li>
+            <li>
+              <a href="#menu" class="navbar__link">Menu</a>
+            </li>
+            <li class="navbar__dropdown">
+              <a href="#categories" class="navbar__link" aria-haspopup="true" aria-expanded="false">
+                Kategori
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </a>
+              <ul class="navbar__dropdown-menu" role="menu">
+                <li><a href="#categories" class="navbar__dropdown-item" role="menuitem">🍕 Pizza</a></li>
+                <li><a href="#categories" class="navbar__dropdown-item" role="menuitem">🍔 Burger</a></li>
+                <li><a href="#categories" class="navbar__dropdown-item" role="menuitem">🍝 Italia</a></li>
+                <li><a href="#categories" class="navbar__dropdown-item" role="menuitem">🍱 Sushi</a></li>
+                <li><a href="#categories" class="navbar__dropdown-item" role="menuitem">🍰 Dessert</a></li>
+                <li><a href="#categories" class="navbar__dropdown-item" role="menuitem">🥤 Minuman</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#promo" class="navbar__link">Promo</a>
+            </li>
+            <li>
+              <a href="#how-it-works" class="navbar__link">Tentang Kami</a>
+            </li>
+            <li>
+              <a href="#footer" class="navbar__link">Kontak</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="navbar__actions">
+          <button class="navbar__icon-btn" id="search-btn" aria-label="Cari menu">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <button class="navbar__icon-btn" aria-label="Akun saya">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <button class="navbar__icon-btn" id="navbar-cart-btn" aria-label="Keranjang belanja">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="navbar__cart-badge" id="cart-badge" aria-label="0 item di keranjang" style="display:none">0</span>
+          </button>
+          <!-- Mobile Hamburger -->
+          <button class="navbar__hamburger" id="navbar-hamburger"
+                  aria-label="Buka menu navigasi"
+                  aria-expanded="false"
+                  aria-controls="navbar-mobile">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <nav class="navbar__mobile-nav" id="navbar-mobile" aria-label="Navigasi mobile">
+    <ul class="navbar__mobile-list" role="list">
+      <li><a href="#hero" class="navbar__mobile-link is-active">🏠 Beranda</a></li>
+      <li><a href="#menu" class="navbar__mobile-link">🍽️ Menu</a></li>
+      <li><a href="#categories" class="navbar__mobile-link">📂 Kategori</a></li>
+      <li><a href="#promo" class="navbar__mobile-link">🏷️ Promo</a></li>
+      <li><a href="#how-it-works" class="navbar__mobile-link">ℹ️ Tentang Kami</a></li>
+      <li><a href="#footer" class="navbar__mobile-link">📞 Kontak</a></li>
+    </ul>
+    <a href="#menu" class="btn btn--primary navbar__mobile-cta">Pesan Sekarang →</a>
+  </nav>
+  <!-- Nav overlay -->
+  <div class="overlay" id="nav-overlay" aria-hidden="true"></div>
+
+  <main id="main-content">
+
+    <!-- =========================================
+         HERO SECTION
+    ========================================= -->
+    <section class="hero section" id="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__grid">
+
+          <!-- Left: Content -->
+          <div class="hero__content">
+            <span class="hero__tag">Makanan Lezat,</span>
+            <h1 class="hero__title" id="hero-title">
+              Dikirim
+              <span class="hero__title-accent">Ke Pintumu</span>
+              <span class="hero__title-heart" aria-hidden="true">♡</span>
+            </h1>
+            <p class="hero__desc">
+              Nikmati hidangan favoritmu dari restoran terbaik. Dikirim segar, cepat, dan langsung ke depan pintu rumahmu.
+            </p>
+            <div class="hero__cta-group">
+              <a href="#menu" class="btn btn--primary btn--lg" id="cta-order-now">
+                Pesan Sekarang →
+              </a>
+              <a href="#categories" class="btn btn--outline btn--lg" id="cta-explore-menu">
+                Jelajahi Menu
+              </a>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="hero__proof">
+              <div class="hero__avatars" aria-hidden="true">
+                <img class="hero__avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Pelanggan" width="36" height="36" />
+                <img class="hero__avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Pelanggan" width="36" height="36" />
+                <img class="hero__avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Pelanggan" width="36" height="36" />
+                <img class="hero__avatar" src="https://randomuser.me/api/portraits/men/75.jpg" alt="Pelanggan" width="36" height="36" />
+              </div>
+              <div class="hero__proof-text">
+                <p class="hero__proof-count">10.000+ <span style="font-weight:400;color:var(--color-neutral-500);font-size:var(--text-xs)">Pelanggan Bahagia</span></p>
+                <div class="hero__stars" aria-label="Rating 5 bintang">
+                  <span class="hero__star" aria-hidden="true">★</span>
+                  <span class="hero__star" aria-hidden="true">★</span>
+                  <span class="hero__star" aria-hidden="true">★</span>
+                  <span class="hero__star" aria-hidden="true">★</span>
+                  <span class="hero__star" aria-hidden="true">★</span>
+                  <span style="font-size:11px;color:var(--color-neutral-500);margin-left:4px">5.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Visual -->
+          <div class="hero__visual" aria-hidden="true">
+            <div class="hero__img-stack">
+              <!-- Main image: pasta -->
+              <img class="hero__img-main"
+                   src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80"
+                   alt="Pasta grilled chicken lezat dari BiteHub"
+                   width="400"
+                   height="400" />
+              <!-- Secondary: burger -->
+              <img class="hero__img-secondary"
+                   src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80"
+                   alt="Burger juicy dari BiteHub"
+                   width="240"
+                   height="240" />
+              <!-- Tertiary: salad -->
+              <img class="hero__img-tertiary"
+                   src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&q=80"
+                   alt="Salad segar"
+                   width="160"
+                   height="160" />
+            </div>
+
+            <!-- Fast Delivery Badge -->
+            <div class="hero__badge" role="status">
+              <span class="hero__badge-icon">🛵</span>
+              <div>
+                <p class="hero__badge-label">Pengiriman Cepat</p>
+                <p class="hero__badge-time">30 menit</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         FEATURE STRIP
+    ========================================= -->
+    <section class="features section--sm" aria-label="Keunggulan layanan BiteHub">
+      <div class="container">
+        <div class="features__grid">
+
+          <article class="feature-item">
+            <div class="feature-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><rect x="9" y="15" width="6" height="6"/></svg>
+            </div>
+            <div class="feature-item__body">
+              <h3 class="feature-item__title">Pengiriman Cepat</h3>
+              <p class="feature-item__desc">Makananmu tiba dalam 30 menit</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="feature-item__body">
+              <h3 class="feature-item__title">Kualitas Terjamin</h3>
+              <p class="feature-item__desc">Bahan segar & berkualitas tinggi</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="feature-item__body">
+              <h3 class="feature-item__title">Harga Terjangkau</h3>
+              <p class="feature-item__desc">Makanan enak di harga yang pas</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.33 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 15z"/></svg>
+            </div>
+            <div class="feature-item__body">
+              <h3 class="feature-item__title">Dukungan 24/7</h3>
+              <p class="feature-item__desc">Tim kami siap membantu kapanpun</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </div>
+            <div class="feature-item__body">
+              <h3 class="feature-item__title">Promo Eksklusif</h3>
+              <p class="feature-item__desc">Nikmati diskon & penawaran spesial</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         EXPLORE CATEGORIES
+    ========================================= -->
+    <section class="categories section section--white" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="categories-title">Jelajahi Kategori</h2>
+          <a href="#menu" class="section-link">Lihat semua kategori →</a>
+        </div>
+
+        <div class="categories__grid" role="list">
+
+          <article class="category-card" role="listitem">
+            <a href="#menu" class="category-card__link" aria-label="Pizza - 20+ Menu">
+              <div class="category-card__img-wrap">
+                <img class="category-card__img"
+                     src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80"
+                     alt="Pizza"
+                     width="160" height="160"
+                     loading="lazy" />
+                <span class="category-card__icon-wrap" aria-hidden="true">🍕</span>
+              </div>
+              <h3 class="category-card__name">Pizza</h3>
+              <p class="category-card__count">20+ Menu</p>
+            </a>
+          </article>
+
+          <article class="category-card" role="listitem">
+            <a href="#menu" class="category-card__link" aria-label="Burger - 15+ Menu">
+              <div class="category-card__img-wrap">
+                <img class="category-card__img"
+                     src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80"
+                     alt="Burger"
+                     width="160" height="160"
+                     loading="lazy" />
+                <span class="category-card__icon-wrap" aria-hidden="true">🍔</span>
+              </div>
+              <h3 class="category-card__name">Burger</h3>
+              <p class="category-card__count">15+ Menu</p>
+            </a>
+          </article>
+
+          <article class="category-card" role="listitem">
+            <a href="#menu" class="category-card__link" aria-label="Italia - 16+ Menu">
+              <div class="category-card__img-wrap">
+                <img class="category-card__img"
+                     src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&q=80"
+                     alt="Pasta Italia"
+                     width="160" height="160"
+                     loading="lazy" />
+                <span class="category-card__icon-wrap" aria-hidden="true">🍝</span>
+              </div>
+              <h3 class="category-card__name">Italia</h3>
+              <p class="category-card__count">16+ Menu</p>
+            </a>
+          </article>
+
+          <article class="category-card" role="listitem">
+            <a href="#menu" class="category-card__link" aria-label="Sushi - 25+ Menu">
+              <div class="category-card__img-wrap">
+                <img class="category-card__img"
+                     src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=400&q=80"
+                     alt="Sushi"
+                     width="160" height="160"
+                     loading="lazy" />
+                <span class="category-card__icon-wrap" aria-hidden="true">🍱</span>
+              </div>
+              <h3 class="category-card__name">Sushi</h3>
+              <p class="category-card__count">25+ Menu</p>
+            </a>
+          </article>
+
+          <article class="category-card" role="listitem">
+            <a href="#menu" class="category-card__link" aria-label="Dessert - 12+ Menu">
+              <div class="category-card__img-wrap">
+                <img class="category-card__img"
+                     src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80"
+                     alt="Dessert"
+                     width="160" height="160"
+                     loading="lazy" />
+                <span class="category-card__icon-wrap" aria-hidden="true">🍰</span>
+              </div>
+              <h3 class="category-card__name">Dessert</h3>
+              <p class="category-card__count">12+ Menu</p>
+            </a>
+          </article>
+
+          <article class="category-card" role="listitem">
+            <a href="#menu" class="category-card__link" aria-label="Minuman - 18+ Menu">
+              <div class="category-card__img-wrap">
+                <img class="category-card__img"
+                     src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80"
+                     alt="Minuman"
+                     width="160" height="160"
+                     loading="lazy" />
+                <span class="category-card__icon-wrap" aria-hidden="true">🥤</span>
+              </div>
+              <h3 class="category-card__name">Minuman</h3>
+              <p class="category-card__count">18+ Menu</p>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         POPULAR DISHES
+    ========================================= -->
+    <section class="popular section" id="menu" aria-labelledby="popular-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="popular-title">Menu Populer</h2>
+          <a href="#categories" class="section-link">Lihat semua menu →</a>
+        </div>
+
+        <div class="popular__grid" role="list">
+
+          <!-- Dish 1: Margherita Pizza -->
+          <article class="dish-card" role="listitem" id="dish-margherita">
+            <div class="dish-card__img-wrap">
+              <img class="dish-card__img"
+                   src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80"
+                   alt="Pizza Margherita Keju"
+                   width="280" height="180"
+                   loading="lazy" />
+              <button class="dish-card__wishlist"
+                      aria-label="Tambah Pizza Margherita Keju ke favorit"
+                      aria-pressed="false"
+                      data-wishlist="margherita">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="dish-card__body">
+              <h3 class="dish-card__name">Pizza Margherita Keju</h3>
+              <p class="dish-card__desc">Kenikmatan klasik dengan mozzarella asli dan saus tomat segar.</p>
+              <div class="dish-card__footer">
+                <span class="dish-card__price">Rp 189.000</span>
+                <button class="dish-card__add-btn"
+                        aria-label="Tambahkan Pizza Margherita Keju ke keranjang"
+                        data-add-to-cart="margherita"
+                        data-name="Pizza Margherita Keju"
+                        data-price="12.99">
+                  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 2: Grilled Chicken Burger -->
+          <article class="dish-card" role="listitem" id="dish-chicken-burger">
+            <div class="dish-card__img-wrap">
+              <img class="dish-card__img"
+                   src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80"
+                   alt="Burger Ayam Panggang"
+                   width="280" height="180"
+                   loading="lazy" />
+              <button class="dish-card__wishlist"
+                      aria-label="Tambah Burger Ayam Panggang ke favorit"
+                      aria-pressed="false"
+                      data-wishlist="chicken-burger">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="dish-card__body">
+              <h3 class="dish-card__name">Burger Ayam Panggang</h3>
+              <p class="dish-card__desc">Ayam panggang juicy dengan sayuran segar dan saus spesial.</p>
+              <div class="dish-card__footer">
+                <span class="dish-card__price">Rp 149.000</span>
+                <button class="dish-card__add-btn"
+                        aria-label="Tambahkan Burger Ayam Panggang ke keranjang"
+                        data-add-to-cart="chicken-burger"
+                        data-name="Burger Ayam Panggang"
+                        data-price="9.99">
+                  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 3: Creamy Alfredo Pasta -->
+          <article class="dish-card" role="listitem" id="dish-alfredo">
+            <div class="dish-card__img-wrap">
+              <img class="dish-card__img"
+                   src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=500&q=80"
+                   alt="Pasta Alfredo Krim"
+                   width="280" height="180"
+                   loading="lazy" />
+              <button class="dish-card__wishlist"
+                      aria-label="Tambah Pasta Alfredo Krim ke favorit"
+                      aria-pressed="false"
+                      data-wishlist="alfredo">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="dish-card__body">
+              <h3 class="dish-card__name">Pasta Alfredo Krim</h3>
+              <p class="dish-card__desc">Pasta krim lembut dengan ayam dan rempah pilihan yang menggugah selera.</p>
+              <div class="dish-card__footer">
+                <span class="dish-card__price">Rp 179.000</span>
+                <button class="dish-card__add-btn"
+                        aria-label="Tambahkan Pasta Alfredo Krim ke keranjang"
+                        data-add-to-cart="alfredo"
+                        data-name="Pasta Alfredo Krim"
+                        data-price="11.99">
+                  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 4: Sushi Platter -->
+          <article class="dish-card" role="listitem" id="dish-sushi">
+            <div class="dish-card__img-wrap">
+              <img class="dish-card__img"
+                   src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=500&q=80"
+                   alt="Sushi Platter 12 Potong"
+                   width="280" height="180"
+                   loading="lazy" />
+              <button class="dish-card__wishlist"
+                      aria-label="Tambah Sushi Platter ke favorit"
+                      aria-pressed="false"
+                      data-wishlist="sushi">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="dish-card__body">
+              <h3 class="dish-card__name">Sushi Platter (12 Pcs)</h3>
+              <p class="dish-card__desc">Sushi roll segar dengan wasabi dan jahe pilihan chef kami.</p>
+              <div class="dish-card__footer">
+                <span class="dish-card__price">Rp 239.000</span>
+                <button class="dish-card__add-btn"
+                        aria-label="Tambahkan Sushi Platter ke keranjang"
+                        data-add-to-cart="sushi"
+                        data-name="Sushi Platter (12 Pcs)"
+                        data-price="15.99">
+                  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 5: Chocolate Lava Cake -->
+          <article class="dish-card" role="listitem" id="dish-lava-cake">
+            <div class="dish-card__img-wrap">
+              <img class="dish-card__img"
+                   src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80"
+                   alt="Kue Coklat Lava"
+                   width="280" height="180"
+                   loading="lazy" />
+              <button class="dish-card__wishlist"
+                      aria-label="Tambah Kue Coklat Lava ke favorit"
+                      aria-pressed="false"
+                      data-wishlist="lava-cake">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="dish-card__body">
+              <h3 class="dish-card__name">Kue Coklat Lava</h3>
+              <p class="dish-card__desc">Kue coklat hangat dengan isian coklat cair yang memanjakan lidah.</p>
+              <div class="dish-card__footer">
+                <span class="dish-card__price">Rp 105.000</span>
+                <button class="dish-card__add-btn"
+                        aria-label="Tambahkan Kue Coklat Lava ke keranjang"
+                        data-add-to-cart="lava-cake"
+                        data-name="Kue Coklat Lava"
+                        data-price="6.99">
+                  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         PROMO BANNER
+    ========================================= -->
+    <section class="promo-banner section--sm" id="promo" aria-labelledby="promo-title">
+      <div class="container">
+        <div class="promo-banner__inner">
+
+          <!-- Brand -->
+          <div class="promo-banner__brand" aria-hidden="true">
+            <div class="promo-banner__brand-logo">🍕</div>
+            <p class="promo-banner__brand-name">BiteHub</p>
+            <p class="promo-banner__brand-sub">Restaurant</p>
+          </div>
+
+          <!-- Content -->
+          <div class="promo-banner__content">
+            <p class="promo-banner__eyebrow">Lapar? Kami Punya Solusinya!</p>
+            <h2 class="promo-banner__title" id="promo-title">
+              Dapatkan <span class="promo-banner__title-accent">Diskon 20%</span>
+            </h2>
+            <p class="promo-banner__subtitle">Untuk pesanan pertamamu 🎉</p>
+          </div>
+
+          <!-- Coupon -->
+          <div class="promo-banner__coupon">
+            <p class="promo-banner__coupon-label">Gunakan Kode:</p>
+            <p class="promo-banner__coupon-code" id="coupon-code">WELCOME20</p>
+            <p class="promo-banner__coupon-terms">Berlaku untuk pesanan minimal Rp 100.000</p>
+            <button class="promo-banner__copy-btn" id="coupon-copy-btn" aria-label="Salin kode promo WELCOME20">
+              📋 Salin Kode
+            </button>
+          </div>
+
+          <!-- Visual -->
+          <div class="promo-banner__visual" aria-hidden="true">
+            <img class="promo-banner__visual-img"
+                 src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80"
+                 alt=""
+                 width="220"
+                 height="200"
+                 loading="lazy" />
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         HOW IT WORKS
+    ========================================= -->
+    <section class="how-it-works section section--white" id="how-it-works" aria-labelledby="hiw-title">
+      <div class="container">
+        <h2 class="section-title section-title--center" id="hiw-title">Cara Pemesanan</h2>
+        <p class="how-it-works__subtitle">Pesan makanan favoritmu dalam 4 langkah mudah</p>
+
+        <ol class="hiw__steps" role="list">
+
+          <li class="hiw__step">
+            <span class="hiw__step-number" aria-hidden="true">1</span>
+            <div class="hiw__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3 class="hiw__step-title">Pilih Makanan</h3>
+            <p class="hiw__step-desc">Jelajahi menu dan pilih hidangan favoritmu</p>
+          </li>
+
+          <li class="hiw__arrow" aria-hidden="true">→</li>
+
+          <li class="hiw__step">
+            <span class="hiw__step-number" aria-hidden="true">2</span>
+            <div class="hiw__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <h3 class="hiw__step-title">Buat Pesanan</h3>
+            <p class="hiw__step-desc">Tambahkan ke keranjang dan konfirmasi pesananmu</p>
+          </li>
+
+          <li class="hiw__arrow" aria-hidden="true">→</li>
+
+          <li class="hiw__step">
+            <span class="hiw__step-number" aria-hidden="true">3</span>
+            <div class="hiw__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3 class="hiw__step-title">Pengiriman Cepat</h3>
+            <p class="hiw__step-desc">Makanan dikirim segar & panas ke pintumu</p>
+          </li>
+
+          <li class="hiw__arrow" aria-hidden="true">→</li>
+
+          <li class="hiw__step">
+            <span class="hiw__step-number" aria-hidden="true">4</span>
+            <div class="hiw__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <h3 class="hiw__step-title">Nikmati Hidangan</h3>
+            <p class="hiw__step-desc">Santai dan nikmati makanan lezatmu!</p>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       FOOTER
+  ========================================= -->
+  <footer class="footer" id="footer" role="contentinfo" aria-label="Footer BiteHub Restaurant">
+
+    <!-- Top Section -->
+    <div class="footer__top">
+      <div class="container">
+        <div class="footer__top-grid">
+
+          <!-- Col 1: Newsletter -->
+          <div class="footer__col">
+            <h3 class="footer__col-title">Tetap Update!</h3>
+            <p class="footer__col-desc">Daftar untuk mendapatkan penawaran eksklusif, promo terbaru, dan update menu.</p>
+            <form class="footer__newsletter-form" id="newsletter-form" action="#" novalidate aria-label="Form berlangganan newsletter">
+              <label for="newsletter-email" class="sr-only">Alamat email Anda</label>
+              <input type="email"
+                     id="newsletter-email"
+                     name="email"
+                     class="footer__newsletter-input"
+                     placeholder="Masukkan email Anda"
+                     autocomplete="email"
+                     required />
+              <button type="submit" class="footer__newsletter-btn">Daftar</button>
+            </form>
+          </div>
+
+          <!-- Col 2: App Download -->
+          <div class="footer__col">
+            <h3 class="footer__col-title">Unduh Aplikasi Kami</h3>
+            <p class="footer__col-desc">Dapatkan pengalaman pesan yang lebih cepat dan mudah.</p>
+            <div class="footer__app-badges">
+              <a href="#" class="footer__app-badge" aria-label="Unduh di Google Play">
+                <span class="footer__app-badge-icon" aria-hidden="true">▶</span>
+                <span class="footer__app-badge-text">
+                  <span class="footer__app-badge-sub">Unduh di</span>
+                  <span class="footer__app-badge-name">Google Play</span>
+                </span>
+              </a>
+              <a href="#" class="footer__app-badge" aria-label="Unduh di App Store">
+                <span class="footer__app-badge-icon" aria-hidden="true"></span>
+                <span class="footer__app-badge-text">
+                  <span class="footer__app-badge-sub">Tersedia di</span>
+                  <span class="footer__app-badge-name">App Store</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Col 3: Visual -->
+          <div class="footer__col footer__col--visual" aria-hidden="true">
+            <img class="footer__food-img"
+                 src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80"
+                 alt=""
+                 width="200"
+                 height="200"
+                 loading="lazy" />
+          </div>
+
+          <!-- Col 4: Brand + Social -->
+          <div class="footer__col">
+            <a href="/" class="footer__brand-logo" aria-label="BiteHub Beranda">
+              <span class="footer__brand-logo-icon" aria-hidden="true">🍕</span>
+              <span>
+                <span class="footer__brand-logo-name">BiteHub</span>
+                <span class="footer__brand-logo-sub">Restaurant</span>
+              </span>
+            </a>
+            <p class="footer__brand-tagline">Makanan enak, cita rasa istimewa & pengiriman cepat langsung ke pintumu.</p>
+
+            <div class="footer__social" role="list">
+              <a href="#" class="footer__social-link" aria-label="Facebook BiteHub" role="listitem">
+                <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="#" class="footer__social-link" aria-label="Instagram BiteHub" role="listitem">
+                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+              <a href="#" class="footer__social-link" aria-label="Twitter BiteHub" role="listitem">
+                <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+              </a>
+              <a href="#" class="footer__social-link" aria-label="YouTube BiteHub" role="listitem">
+                <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+              </a>
+            </div>
+
+            <p class="footer__tagline-script" aria-hidden="true">Makanan Enak, Hati Senang ♡</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Links -->
+    <div class="footer__bottom">
+      <div class="container">
+        <div class="footer__links-grid">
+
+          <div>
+            <h4 class="footer__links-title">Perusahaan</h4>
+            <ul class="footer__links-list" role="list">
+              <li><a href="#">Tentang Kami</a></li>
+              <li><a href="#">Karir</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer__links-title">Bantuan</h4>
+            <ul class="footer__links-list" role="list">
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Pengiriman</a></li>
+              <li><a href="#">Pengembalian</a></li>
+              <li><a href="#">Lacak Pesanan</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer__links-title">Legal</h4>
+            <ul class="footer__links-list" role="list">
+              <li><a href="#">Syarat & Ketentuan</a></li>
+              <li><a href="#">Kebijakan Privasi</a></li>
+              <li><a href="#">Kebijakan Refund</a></li>
+              <li><a href="#">Kebijakan Pembatalan</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer__links-title">Hubungi Kami</h4>
+            <address>
+              <p class="footer__contact-item">
+                <span>📞</span>
+                <a href="tel:+6221123456">+62 21 123-4567</a>
+              </p>
+              <p class="footer__contact-item">
+                <span>✉️</span>
+                <a href="mailto:halo@bitehub.co.id">halo@bitehub.co.id</a>
+              </p>
+              <p class="footer__contact-item">
+                <span>📍</span>
+                <span>Jl. Kuliner No. 88, Jakarta Selatan, DKI Jakarta 12345</span>
+              </p>
+            </address>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer__copyright">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <p class="footer__copyright-text">© 2026 BiteHub Restaurant. Seluruh hak cipta dilindungi.</p>
+          <div class="footer__copyright-links">
+            <a href="#">Privasi</a>
+            <a href="#">Cookies</a>
+            <a href="#">Aksesibilitas</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- =========================================
+       SCRIPTS
+  ========================================= -->
+  <script src="js/navbar.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/wishlist.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+</body>
+</html>

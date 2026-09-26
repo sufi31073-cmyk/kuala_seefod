@@ -1,0 +1,204 @@
+/* ============================================
+   BITEHUB — Dish Card / Popular Dishes
+   ============================================ */
+
+.popular {
+  background: var(--color-bg-section);
+}
+
+.popular__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-5);
+}
+
+/* ── Dish Card ── */
+.dish-card {
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+  position: relative;
+}
+.dish-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Image */
+.dish-card__img-wrap {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.dish-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+.dish-card:hover .dish-card__img {
+  transform: scale(1.08);
+}
+
+/* Wishlist Button */
+.dish-card__wishlist {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  color: var(--color-neutral-400);
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast);
+  z-index: var(--z-badge);
+}
+.dish-card__wishlist:hover {
+  color: var(--color-primary);
+  transform: scale(1.12);
+}
+.dish-card__wishlist[aria-pressed="true"] {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+.dish-card__wishlist svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill var(--transition-fast);
+}
+.dish-card__wishlist[aria-pressed="true"] svg {
+  fill: var(--color-primary);
+  stroke: var(--color-primary);
+}
+
+/* Body */
+.dish-card__body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.dish-card__name {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-neutral-900);
+  line-height: var(--lh-snug);
+  margin-bottom: var(--space-2);
+  /* 2-line clamp */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dish-card__desc {
+  font-size: var(--text-xs);
+  color: var(--color-neutral-500);
+  line-height: var(--lh-relaxed);
+  flex: 1;
+  /* 2-line clamp */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+
+/* Footer */
+.dish-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.dish-card__price {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: var(--fw-bold);
+  color: var(--color-neutral-900);
+}
+.dish-card__price-symbol {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-neutral-500);
+}
+
+/* Add to Cart Button */
+.dish-card__add-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(232,84,26,0.30);
+}
+.dish-card__add-btn:hover {
+  background: var(--color-primary-dark);
+  transform: scale(1.12);
+  box-shadow: 0 4px 12px rgba(232,84,26,0.40);
+}
+.dish-card__add-btn:active { transform: scale(0.95); }
+.dish-card__add-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Add to cart notification */
+.dish-card__add-btn.is-added {
+  background: var(--color-success);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1279px) {
+  .popular__grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 1023px) {
+  .popular__grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .popular__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .popular__grid { grid-template-columns: 1fr; }
+  .dish-card__img-wrap { height: 220px; }
+}
