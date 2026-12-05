@@ -88,20 +88,37 @@
   <section class="section" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
     <div class="track-container">
 
-      <!-- Success Alert Banner -->
-      <div class="track-banner">
-        <div style="width: 36px; height: 36px; border-radius: var(--radius-full); background: #16a34a; color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <!-- Status Alert Banner -->
+      @if($order->payment_status === 'paid')
+        <div class="track-banner" style="background: #f0fdf4; border-color: #bbf7d0;">
+          <div style="width: 36px; height: 36px; border-radius: var(--radius-full); background: #16a34a; color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h2 style="font-family: var(--font-heading); font-size: var(--text-xs); font-weight: var(--fw-bold); color: #166534; text-transform: uppercase; letter-spacing: 0.08em; margin: 0;">
+              Pembayaran Berhasil — Pesanan Dikirim ke Dapur!
+            </h2>
+            <p style="font-family: var(--font-body); font-size: var(--text-xs); color: #15803d; margin: 2px 0 0 0; line-height: var(--lh-relaxed);">
+              Pembayaran Anda telah terkonfirmasi. Tim dapur kami sedang memasak dan menyiapkan hidangan Anda.
+            </p>
+          </div>
         </div>
-        <div>
-          <h2 style="font-family: var(--font-heading); font-size: var(--text-xs); font-weight: var(--fw-bold); color: #166534; text-transform: uppercase; letter-spacing: 0.08em; margin: 0;">
-            Pesanan Terkirim ke Dapur!
-          </h2>
-          <p style="font-family: var(--font-body); font-size: var(--text-xs); color: #15803d; margin: 2px 0 0 0; line-height: var(--lh-relaxed);">
-            Pesanan Anda telah berhasil diterima dan sedang disiapkan oleh tim dapur kami. Pantau status langsung di bawah ini.
-          </p>
+      @else
+        <div class="track-banner" style="background: #fffbe6; border-color: #ffe58f;">
+          <div style="width: 36px; height: 36px; border-radius: var(--radius-full); background: #d97706; color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px;">
+            ⚠️
+          </div>
+          <div>
+            <h2 style="font-family: var(--font-heading); font-size: var(--text-xs); font-weight: var(--fw-bold); color: #92400e; text-transform: uppercase; letter-spacing: 0.08em; margin: 0;">
+              Wajib Bayar Dimuka Sebelum Dimasak!
+            </h2>
+            <p style="font-family: var(--font-body); font-size: var(--text-xs); color: #b45309; margin: 2px 0 0 0; line-height: var(--lh-relaxed);">
+              Restoran Kuala Seafood menerapkan kebijakan <strong>Bayar Dimuka</strong>. Selesaikan pembayaran via Midtrans di bawah ini agar pesanan otomatis diproses oleh Dapur.
+            </p>
+          </div>
         </div>
-      </div>
+      @endif
+
 
       <!-- Main Order Card -->
       <div class="track-card">
@@ -242,9 +259,17 @@
 
           <div style="margin-top: var(--space-4);">
             <span style="font-size: 10px; font-weight: var(--fw-bold); padding: 4px 12px; border-radius: var(--radius-full); display: inline-block; {{ $order->payment_status === 'paid' ? 'background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0;' : 'background: #fffbeb; color: #d97706; border: 1px solid #fef3c7;' }}">
-              {{ $order->payment_status === 'paid' ? '✓ Pembayaran Lunas' : '⏱️ Belum Dibayar — Silakan Bayar di Kasir' }}
+              {{ $order->payment_status === 'paid' ? '✓ Pembayaran Lunas (Midtrans)' : '⏱️ Belum Dibayar' }}
             </span>
+
+            @if($order->payment_status !== 'paid' && $order->snap_token)
+              <button id="pay-button" style="width: 100%; margin-top: 14px; padding: 14px 20px; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: white; font-weight: 700; border-radius: 12px; font-size: 14px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);">
+                <span>💳</span>
+                <span>Bayar Sekarang via Midtrans Sandbox</span>
+              </button>
+            @endif
           </div>
+
         </div>
 
       </div>
@@ -267,8 +292,49 @@
     </div>
   </section>
 
-  {{-- Auto-refresh every 30 seconds --}}
-  <script>
-    setTimeout(function() { window.location.reload(); }, 30000);
-  </script>
+  {{-- Auto-refresh every 30 seconds if not paid --}}
+  @if($order->payment_status !== 'paid')
+    <script>
+      setTimeout(function() { window.location.reload(); }, 30000);
+    </script>
+  @endif
+
+  @if($order->payment_status !== 'paid' && $order->snap_token)
+    <script src="{{ config('midtrans.is_production') ? 'https://app.midtrans.com/snap/snap.js' : 'https://app.sandbox.midtrans.com/snap/snap.js' }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
+    <script type="text/javascript">
+      function triggerPay() {
+        snap.pay('{{ $order->snap_token }}', {
+          onSuccess: function(result) {
+            alert("Pembayaran Berhasil Dilakukan! Pesanan diteruskan ke Dapur.");
+            window.location.reload();
+          },
+          onPending: function(result) {
+            alert("Menunggu Pembayaran...");
+            window.location.reload();
+          },
+          onError: function(result) {
+            alert("Pembayaran Gagal!");
+            window.location.reload();
+          },
+          onClose: function() {
+            console.log('User menutup pop-up pembayaran sebelum selesai');
+          }
+        });
+      }
+
+      const payButton = document.getElementById('pay-button');
+      if (payButton) {
+        payButton.onclick = triggerPay;
+      }
+
+      // Auto trigger Midtrans Snap popup immediately on page load for Pay-First policy!
+      document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+          triggerPay();
+        }, 600);
+      });
+    </script>
+
+  @endif
 @endsection
+

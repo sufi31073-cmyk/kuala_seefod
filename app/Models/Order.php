@@ -22,6 +22,7 @@ class Order extends Model
         'total',
         'order_status',
         'payment_status',
+        'snap_token',
         'notes',
         'ordered_at',
     ];

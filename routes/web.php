@@ -40,6 +40,10 @@ Route::post('/reservation/store', [ReservationController::class, 'store']);
 // Guest & Customer Order Tracker
 Route::get('/orders/track', [OrderController::class, 'track']);
 
+// Midtrans Payment Gateway Webhook Notification Callback
+Route::post('/midtrans/notification', [App\Http\Controllers\MidtransWebhookController::class, 'handle']);
+Route::post('/api/midtrans/notification', [App\Http\Controllers\MidtransWebhookController::class, 'handle']);
+
 // Customer Routes (Requires Auth)
 Route::middleware(['auth'])->group(function () {
     Route::get('/customer/reservations', [ReservationController::class, 'index']);

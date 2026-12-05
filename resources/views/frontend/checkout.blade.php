@@ -299,11 +299,18 @@
               <textarea name="notes" rows="3" placeholder="Contoh: Pisahkan sambal, tidak pedas, cumi dibelah dua..." class="checkout-field-input" style="resize: none;">{{ old('notes') }}</textarea>
             </div>
 
-            <button type="submit" class="btn btn--primary btn--lg" style="width: 100%; border-radius: var(--radius-xl); cursor: pointer; text-transform: uppercase; font-size: var(--text-xs); font-weight: var(--fw-bold); letter-spacing: 0.05em; display: flex; align-items: center; justify-content: center; gap: 8px;">
-              <span>Kirim ke Dapur</span>
+            <div style="background: var(--color-bg-section); border: 1px solid var(--color-neutral-200); border-radius: var(--radius-lg); padding: 10px 12px; margin-top: 4px;">
+              <p style="font-size: 11px; color: var(--color-neutral-600); margin: 0; line-height: 1.5;">
+                ℹ️ <strong>Sistem Pembayaran Dimuka:</strong> Pesanan Anda akan langsung dikirim ke Dapur dan dimasak secara otomatis setelah pembayaran via Midtrans berhasil dilunasi.
+              </p>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--lg" style="width: 100%; border-radius: var(--radius-xl); cursor: pointer; text-transform: uppercase; font-size: var(--text-xs); font-weight: var(--fw-bold); letter-spacing: 0.05em; display: flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+              <span>💳 Lanjut Pembayaran Midtrans</span>
               <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
           </form>
+
 
         </div>
 
@@ -311,4 +318,68 @@
 
     </div>
   </section>
+
+  <!-- Midtrans Snap JS -->
+  <script src="{{ config('midtrans.is_production') ? 'https://app.midtrans.com/snap/snap.js' : 'https://app.sandbox.midtrans.com/snap/snap.js' }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const checkoutForm = document.getElementById('checkoutForm');
+      if (!checkoutForm) return;
+
+      checkoutForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const submitBtn = checkoutForm.querySelector('button[type="submit"]');
+        const originalBtnHTML = submitBtn.innerHTML;
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>⏳ Memproses Pembayaran...</span>';
+
+        try {
+          const formData = new FormData(checkoutForm);
+          const response = await fetch('/checkout/store', {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'Accept': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest'
+            }
+          });
+
+          const data = await response.json();
+
+          if (data.success && data.snap_token) {
+            snap.pay(data.snap_token, {
+              onSuccess: function(result) {
+                alert('Pembayaran Berhasil! Pesanan diteruskan ke Dapur.');
+                window.location.href = data.redirect_url || '/orders/track';
+              },
+              onPending: function(result) {
+                alert('Menunggu Pembayaran...');
+                window.location.href = data.redirect_url || '/orders/track';
+              },
+              onError: function(result) {
+                alert('Pembayaran Gagal!');
+                window.location.href = data.redirect_url || '/orders/track';
+              },
+              onClose: function() {
+                alert('Jendela pembayaran ditutup. Anda dapat melanjutkan pembayaran di halaman lacak pesanan.');
+                window.location.href = data.redirect_url || '/orders/track';
+              }
+            });
+          } else {
+            alert(data.message || 'Gagal memproses pesanan. Periksa kembali isian formulir.');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHTML;
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Terjadi kesalahan jaringan/server.');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHTML;
+        }
+      });
+    });
+  </script>
 @endsection
+

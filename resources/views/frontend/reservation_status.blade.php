@@ -23,7 +23,7 @@
                 </span>
             @elseif($reservation->status === 'ditolak')
                 <span class="bg-red-100 text-red-800 text-sm font-semibold px-4 py-1.5 rounded-full inline-flex items-center gap-1.5">
-                    ❌ Reservasi Ditolak
+                     Reservasi Ditolak
                 </span>
             @else
                 <span class="bg-gray-100 text-gray-800 text-sm font-semibold px-4 py-1.5 rounded-full inline-flex items-center gap-1.5">

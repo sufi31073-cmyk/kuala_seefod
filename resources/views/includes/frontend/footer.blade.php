@@ -47,7 +47,7 @@
               <span class="footer__brand-logo-sub">Restaurant</span>
             </span>
           </a>
-          <p class="footer__brand-tagline">Hidangan laut segar khas Sumatera Utara dengan pelayanan digital nirkontak berbasis QR Code.</p>
+          <p class="footer__brand-tagline">Hidangan laut segar khas Aceh dengan pelayanan digital nirkontak berbasis QR Code.</p>
           <div class="footer__social" role="list">
             <a href="#" class="footer__social-link" aria-label="Facebook" role="listitem">
               <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
@@ -102,9 +102,9 @@
         <div>
           <h4 class="footer__links-title">Hubungi Kami</h4>
           <address>
-            <p class="footer__contact-item"><span>📞</span><a href="tel:+6281234567890">+62 812-3456-7890</a></p>
-            <p class="footer__contact-item"><span>✉️</span><a href="mailto:info@kualaseafood.com">info@kualaseafood.com</a></p>
-            <p class="footer__contact-item"><span>📍</span><span>Jl. Pantai Kuala Indah No. 100, Sumatera Utara</span></p>
+            <p class="footer__contact-item"><span></span><a href="tel:+6281234567890">+62 812-3456-7890</a></p>
+            <p class="footer__contact-item"><span></span><a href="mailto:info@kualaseafood.com">info@kualaseafood.com</a></p>
+            <p class="footer__contact-item"><span></span><span>Jl. Pantai Kuala Indah No. 100, Aceh Besar</span></p>
           </address>
         </div>
       </div>

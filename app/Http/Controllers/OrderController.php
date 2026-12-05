@@ -6,12 +6,20 @@ use App\Models\Menu;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Table;
+use App\Services\MidtransService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
+    protected $midtransService;
+
+    public function __construct(MidtransService $midtransService)
+    {
+        $this->midtransService = $midtransService;
+    }
+
     // Customer orders history (requires login)
     public function index()
     {
@@ -108,15 +116,36 @@ class OrderController extends Controller
 
             DB::commit();
 
+            // Generate Midtrans Snap Token
+            $snapToken = $this->midtransService->createSnapToken($order);
+
             // Save order ID in session so customer/guest is redirected to live order tracker
             session(['guest_order_id' => $order->id, 'guest_order_token' => $order->order_number]);
 
-            return redirect('/orders/track')->with('success', 'Pesanan berhasil dikirim ke dapur! Pantau status pemrosesan di bawah.');
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'snap_token' => $snapToken,
+                    'order_id' => $order->id,
+                    'redirect_url' => url('/orders/track')
+                ]);
+            }
+
+            return redirect('/orders/track')->with('success', 'Pesanan berhasil dibuat! Silakan selesaikan pembayaran via Midtrans di bawah.');
 
         } catch (\Exception $e) {
             DB::rollBack();
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Gagal memproses pesanan: ' . $e->getMessage()
+                ], 422);
+            }
+
             return redirect('/cart')->with('error', 'Gagal memproses pesanan: ' . $e->getMessage());
         }
+
     }
 
     // ── Order Tracker (guest or logged in) ──────────────────────────
@@ -141,6 +170,12 @@ class OrderController extends Controller
             return redirect('/menu')->with('error', 'Pesanan tidak ditemukan.');
         }
 
+        // Ensure snap token exists if unpaid
+        if ($order->payment_status === 'unpaid' && !$order->snap_token) {
+            $this->midtransService->createSnapToken($order);
+            $order->refresh();
+        }
+
         return view('frontend.order_track', compact('order'));
     }
 
@@ -151,6 +186,12 @@ class OrderController extends Controller
 
         if (Auth::check() && Auth::user()->role === 'customer' && $order->user_id !== Auth::user()->id) {
             abort(403, 'Anda tidak memiliki hak akses untuk melihat pesanan ini.');
+        }
+
+        // Ensure snap token exists if unpaid
+        if ($order->payment_status === 'unpaid' && !$order->snap_token) {
+            $this->midtransService->createSnapToken($order);
+            $order->refresh();
         }
 
         return view('frontend.order_track', compact('order'));

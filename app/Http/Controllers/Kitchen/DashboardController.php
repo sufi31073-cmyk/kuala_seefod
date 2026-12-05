@@ -11,8 +11,9 @@ class DashboardController extends Controller
     // Kitchen dashboard index listing active orders
     public function index()
     {
-        // Get all active orders that are not yet completed or cancelled
+        // Get all active orders that are PAID and not yet completed or cancelled
         $orders = Order::with(['table', 'orderItems.menu'])
+            ->where('payment_status', 'paid')
             ->whereIn('order_status', ['pending', 'confirmed', 'processing', 'ready'])
             ->orderBy('ordered_at', 'asc') // First-in, first-out prep sorting!
             ->get();
