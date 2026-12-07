@@ -13,7 +13,7 @@ use App\Models\OrderItem;
 use App\Models\Payment;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class DatabaseSeeder extends Seeder
 {
@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        Schema::disableForeignKeyConstraints();
         User::truncate();
         Category::truncate();
         Menu::truncate();
@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
         Order::truncate();
         OrderItem::truncate();
         Payment::truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Schema::enableForeignKeyConstraints();
 
         // 1. Seed Demo Accounts
         $admin = User::create([
