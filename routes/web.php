@@ -36,6 +36,8 @@ Route::post('/checkout/store', [OrderController::class, 'store']);
 
 Route::get('/reservation', [ReservationController::class, 'create']);
 Route::post('/reservation/store', [ReservationController::class, 'store']);
+Route::get('/reservations/history', [ReservationController::class, 'history']);
+Route::post('/reservations/{id}/cancel', [ReservationController::class, 'cancel']);
 
 // Guest & Customer Order Tracker
 Route::get('/orders/track', [OrderController::class, 'track']);

@@ -158,4 +158,98 @@ class CustomerMenuTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Diproses');
     }
+
+    /** @test */
+    public function paid_qr_order_stays_pending_and_does_not_immediately_become_processing()
+    {
+        $order = Order::create([
+            'user_id' => $this->user->id,
+            'table_id' => $this->table->id,
+            'order_number' => 'ORD-QR-PAID-001',
+            'subtotal' => 70000.00,
+            'tax' => 7000.00,
+            'service_charge' => 3500.00,
+            'total' => 80500.00,
+            'order_status' => 'pending',
+            'payment_status' => 'unpaid',
+            'ordered_at' => now()
+        ]);
+
+        $midtransService = app(\App\Services\MidtransService::class);
+        $midtransService->syncOrderStatus($order, (object) [
+            'transaction_status' => 'settlement',
+            'payment_type' => 'qris',
+            'transaction_id' => 'MID-TEST-001',
+        ]);
+
+        $freshOrder = $order->fresh();
+        $this->assertEquals('paid', $freshOrder->payment_status);
+        $this->assertEquals('pending', $freshOrder->order_status);
+        $this->assertNotEquals('processing', $freshOrder->order_status);
+    }
+
+    /** @test */
+    public function order_track_does_not_say_cooking_when_paid_order_is_still_pending()
+    {
+        $this->actingAs($this->user);
+
+        $order = Order::create([
+            'user_id' => $this->user->id,
+            'table_id' => $this->table->id,
+            'order_number' => 'ORD-QR-TRACK-001',
+            'subtotal' => 70000.00,
+            'tax' => 7000.00,
+            'service_charge' => 3500.00,
+            'total' => 80500.00,
+            'order_status' => 'pending',
+            'payment_status' => 'paid',
+            'ordered_at' => now()
+        ]);
+
+        $response = $this->get('/customer/orders/' . $order->id);
+
+        $response->assertStatus(200);
+        $response->assertSee('Pembayaran Berhasil');
+        $response->assertDontSee('sedang memasak');
+    }
+
+    /** @test */
+    public function paid_pending_order_is_moved_to_processing_only_by_kitchen()
+    {
+        $kitchen = User::create([
+            'name' => 'Chef Kuala',
+            'email' => 'dapur@kuala.com',
+            'phone' => '081200001111',
+            'password' => bcrypt('password123'),
+            'role' => 'dapur'
+        ]);
+
+        $order = Order::create([
+            'user_id' => $this->user->id,
+            'table_id' => $this->table->id,
+            'order_number' => 'ORD-KITCHEN-001',
+            'subtotal' => 70000.00,
+            'tax' => 7000.00,
+            'service_charge' => 3500.00,
+            'total' => 80500.00,
+            'order_status' => 'pending',
+            'payment_status' => 'paid',
+            'ordered_at' => now()
+        ]);
+
+        $dashboard = $this->actingAs($kitchen)->get('/dapur/dashboard');
+        $dashboard->assertStatus(200);
+        $dashboard->assertSee('ORD-KITCHEN-001');
+        $dashboard->assertSee('Terima & Konfirmasi', false);
+
+        $this->actingAs($kitchen)->post('/dapur/orders/' . $order->id . '/status', [
+            'order_status' => 'confirmed',
+        ])->assertRedirect('/dapur/dashboard');
+        $this->assertEquals('confirmed', $order->fresh()->order_status);
+
+        $this->actingAs($kitchen)->post('/dapur/orders/' . $order->id . '/status', [
+            'order_status' => 'processing',
+        ])->assertRedirect('/dapur/dashboard');
+        $this->assertEquals('processing', $order->fresh()->order_status);
+    }
 }

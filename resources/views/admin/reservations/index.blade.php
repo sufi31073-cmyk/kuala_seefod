@@ -54,8 +54,13 @@
                         <tr class="hover:bg-slate-50/50 transition">
                             <td class="py-4 px-6 font-mono font-bold text-slate-900 text-xs">{{ $resv->reservation_code }}</td>
                             <td class="py-4 px-6">
-                                <span class="font-bold text-slate-900 block text-xs">{{ $resv->user->name }}</span>
-                                <span class="text-[10px] text-slate-400 font-semibold mt-1"><i class="fa-solid fa-phone text-[8px] mr-1"></i> {{ $resv->user->phone }}</span>
+                                <span class="font-bold text-slate-900 block text-xs">
+                                    {{ $resv->user->name ?? $resv->guest_name ?? 'Tamu' }}
+                                    @if(!$resv->user_id)
+                                        <span class="ml-1 text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 uppercase">Tamu</span>
+                                    @endif
+                                </span>
+                                <span class="text-[10px] text-slate-400 font-semibold mt-1"><i class="fa-solid fa-phone text-[8px] mr-1"></i> {{ $resv->user->phone ?? $resv->guest_phone ?? '-' }}</span>
                             </td>
                             <td class="py-4 px-6 text-slate-900 font-bold">
                                 {{ $resv->table->table_number ?? '-' }}

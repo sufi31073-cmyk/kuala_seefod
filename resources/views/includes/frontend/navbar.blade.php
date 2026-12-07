@@ -24,7 +24,10 @@
             <a href="/menu" class="navbar__link {{ request()->is('menu*') ? 'is-active' : '' }}">Menu</a>
           </li>
           <li>
-            <a href="/reservation" class="navbar__link {{ request()->is('reservation*') ? 'is-active' : '' }}">Reservasi</a>
+            <a href="/reservation" class="navbar__link {{ request()->is('reservation') ? 'is-active' : '' }}">Reservasi</a>
+          </li>
+          <li>
+            <a href="/reservations/history" class="navbar__link {{ request()->is('reservations/history') || request()->is('customer/reservations*') ? 'is-active' : '' }}">Riwayat Reservasi</a>
           </li>
           <li>
             <a href="/menu#categories" class="navbar__link">Kategori</a>
@@ -79,7 +82,8 @@
   <ul class="navbar__mobile-list" role="list">
     <li><a href="/" class="navbar__mobile-link {{ request()->is('/') ? 'is-active' : '' }}">Beranda</a></li>
     <li><a href="/menu" class="navbar__mobile-link {{ request()->is('menu*') ? 'is-active' : '' }}">Menu</a></li>
-    <li><a href="/reservation" class="navbar__mobile-link {{ request()->is('reservation*') ? 'is-active' : '' }}">Reservasi</a></li>
+    <li><a href="/reservation" class="navbar__mobile-link {{ request()->is('reservation') ? 'is-active' : '' }}">Reservasi</a></li>
+    <li><a href="/reservations/history" class="navbar__mobile-link {{ request()->is('reservations/history') || request()->is('customer/reservations*') ? 'is-active' : '' }}">Riwayat Reservasi</a></li>
     <li><a href="/menu#categories" class="navbar__mobile-link">Kategori</a></li>
     <li><a href="/#promo" class="navbar__mobile-link">Promo</a></li>
     <li><a href="/#how-it-works" class="navbar__mobile-link">Tentang Kami</a></li>

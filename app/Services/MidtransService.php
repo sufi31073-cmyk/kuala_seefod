@@ -3,9 +3,10 @@
 namespace App\Services;
 
 use App\Models\Order;
+use App\Models\Payment;
 use Midtrans\Config;
 use Midtrans\Snap;
-use Midtrans\Notification;
+use Midtrans\Transaction;
 
 class MidtransService
 {
@@ -85,5 +86,75 @@ class MidtransService
             \Log::error('Midtrans Snap Error: ' . $e->getMessage());
             return null;
         }
+    }
+
+    /**
+     * Check live transaction status via Midtrans API and sync local order/payment state.
+     * Useful on localhost where webhooks cannot reach the app, or if a webhook was delayed.
+     */
+    public function checkAndSyncStatus(Order $order): Order
+    {
+        if ($order->payment_status === 'paid') {
+            return $order;
+        }
+
+        try {
+            $status = Transaction::status($order->order_number);
+            if (is_object($status) && isset($status->transaction_status)) {
+                $this->syncOrderStatus($order, $status);
+                $order->refresh();
+            }
+        } catch (\Exception $e) {
+            // 404 is normal when the customer has not chosen a payment channel in Snap yet.
+            \Log::debug('Midtrans Status Check (' . $order->order_number . '): ' . $e->getMessage());
+        }
+
+        return $order;
+    }
+
+    /**
+     * Map Midtrans transaction status payload onto Order and Payment models.
+     */
+    public function syncOrderStatus(Order $order, object $statusData): void
+    {
+        $transactionStatus = $statusData->transaction_status ?? null;
+        $type = $statusData->payment_type ?? 'midtrans';
+        $fraudStatus = $statusData->fraud_status ?? null;
+
+        $paymentStatus = $order->payment_status;
+        $orderStatus = $order->order_status;
+
+        if ($transactionStatus === 'capture') {
+            if ($type === 'credit_card') {
+                if ($fraudStatus === 'challenge') {
+                    $paymentStatus = 'unpaid';
+                } else {
+                    $paymentStatus = 'paid';
+                }
+            }
+        } elseif ($transactionStatus === 'settlement') {
+            $paymentStatus = 'paid';
+        } elseif ($transactionStatus === 'pending') {
+            $paymentStatus = 'unpaid';
+        } elseif (in_array($transactionStatus, ['deny', 'expire', 'cancel'], true)) {
+            $paymentStatus = 'cancelled';
+        }
+
+        $order->update([
+            'payment_status' => $paymentStatus,
+            'order_status' => $orderStatus,
+        ]);
+
+        Payment::updateOrCreate(
+            ['order_id' => $order->id],
+            [
+                'payment_code' => 'MIDTRANS-' . ($statusData->transaction_id ?? $order->order_number),
+                'payment_method' => 'midtrans_' . $type,
+                'amount' => $order->total,
+                'paid_at' => ($paymentStatus === 'paid') ? now() : null,
+                'status' => ($paymentStatus === 'paid') ? 'confirmed' : 'pending',
+                'notes' => 'Status Midtrans: ' . $transactionStatus,
+            ]
+        );
     }
 }

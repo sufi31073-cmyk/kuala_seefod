@@ -351,11 +351,9 @@
           if (data.success && data.snap_token) {
             snap.pay(data.snap_token, {
               onSuccess: function(result) {
-                alert('Pembayaran Berhasil! Pesanan diteruskan ke Dapur.');
                 window.location.href = data.redirect_url || '/orders/track';
               },
               onPending: function(result) {
-                alert('Menunggu Pembayaran...');
                 window.location.href = data.redirect_url || '/orders/track';
               },
               onError: function(result) {
@@ -363,7 +361,6 @@
                 window.location.href = data.redirect_url || '/orders/track';
               },
               onClose: function() {
-                alert('Jendela pembayaran ditutup. Anda dapat melanjutkan pembayaran di halaman lacak pesanan.');
                 window.location.href = data.redirect_url || '/orders/track';
               }
             });

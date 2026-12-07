@@ -88,6 +88,7 @@
             <li><a href="#">Cara Pemesanan</a></li>
             <li><a href="/orders/track">Lacak Pesanan</a></li>
             <li><a href="/reservation">Reservasi Meja</a></li>
+            <li><a href="/reservations/history">Riwayat Reservasi</a></li>
           </ul>
         </div>
         <div>

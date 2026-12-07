@@ -26,7 +26,7 @@
     <div class="res-history-container">
 
       <!-- Page Header -->
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
         <div>
           <span style="font-size: 11px; font-weight: var(--fw-bold); color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.1em; background: var(--color-primary-light); padding: 4px 12px; border-radius: var(--radius-full); display: inline-block; margin-bottom: 8px;">
             Area Pelanggan
@@ -40,6 +40,21 @@
         <a href="/reservation" class="btn btn--primary" style="border-radius: var(--radius-xl); text-transform: uppercase; font-size: 11px; font-weight: var(--fw-bold); text-decoration: none;">
           + Reservasi Baru
         </a>
+      </div>
+
+      <!-- Search Reservation History -->
+      <div class="res-history-card" style="padding: var(--space-4); margin-bottom: var(--space-6);">
+        <form action="{{ auth()->check() ? '/customer/reservations' : '/reservations/history' }}" method="GET" style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+          <input type="text" name="search" value="{{ $search ?? request('search') }}" placeholder="{{ auth()->check() ? 'Cari kode booking (contoh: RESV-...)' : 'Cari dengan kode booking atau nomor WhatsApp Anda...' }}" style="flex: 1; min-width: 220px; background: var(--color-bg-section); border: 1.5px solid var(--color-neutral-200); border-radius: var(--radius-lg); padding: 10px 14px; font-size: var(--text-xs); outline: none;" />
+          <button type="submit" class="btn btn--primary" style="border-radius: var(--radius-lg); padding: 10px 18px; font-size: var(--text-xs); font-weight: var(--fw-bold); cursor: pointer;">
+            Cari Riwayat
+          </button>
+          @if(!empty($search ?? request('search')))
+            <a href="{{ auth()->check() ? '/customer/reservations' : '/reservations/history' }}" class="btn btn--outline" style="border-radius: var(--radius-lg); padding: 10px 14px; font-size: var(--text-xs); text-decoration: none;">
+              Reset
+            </a>
+          @endif
+        </form>
       </div>
 
       @if($reservations->isEmpty())
@@ -78,8 +93,10 @@
                   </div>
 
                   <div style="font-size: var(--text-xs); color: var(--color-neutral-600); margin-top: 8px; display: flex; flex-direction: column; gap: 4px;">
-                    <div>📅 Jadwal: <strong>{{ date('d M Y', strtotime($resv->reservation_date)) }}</strong> jam <strong>{{ $resv->reservation_time }} WIB</strong></div>
+                    <div>👤 Pemesan: <strong>{{ $resv->user->name ?? $resv->guest_name ?? 'Tamu' }}</strong> ({{ $resv->user->phone ?? $resv->guest_phone ?? '-' }})</div>
+                    <div>📅 Jadwal: <strong>{{ date('d M Y', strtotime($resv->reservation_date)) }}</strong> jam <strong>{{ substr($resv->reservation_time, 0, 5) }} WIB</strong></div>
                     <div>👥 Jumlah Tamu: <strong>{{ $resv->guest_count }} Orang</strong></div>
+                    <div style="font-size: 11px; color: var(--color-neutral-400);">🕒 Dibuat pada: {{ $resv->created_at ? $resv->created_at->format('d M Y H:i') : '-' }} WIB</div>
                     @if(!empty($resv->notes))
                       <div style="color: var(--color-primary); font-style: italic; margin-top: 2px;">
                         Catatan: {{ $resv->notes }}
@@ -119,7 +136,7 @@
                   </span>
 
                   @if($resv->status === 'pending')
-                    <form action="/customer/reservations/{{ $resv->id }}/cancel" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan reservasi ini?');">
+                    <form action="/reservations/{{ $resv->id }}/cancel" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan reservasi ini?');">
                       @csrf
                       <button type="submit" style="background: none; border: 1px solid var(--color-neutral-200); color: var(--color-error); padding: 4px 10px; border-radius: var(--radius-md); font-size: 10px; font-weight: var(--fw-bold); cursor: pointer;" onmouseover="this.style.borderColor='var(--color-error)'" onmouseout="this.style.borderColor='var(--color-neutral-200)'">
                         Batalkan

@@ -94,12 +94,30 @@
           <div style="width: 36px; height: 36px; border-radius: var(--radius-full); background: #16a34a; color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
             <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
+          @php
+            $paidBannerTitle = match($order->order_status) {
+              'pending'    => 'Pembayaran Berhasil — Menunggu Konfirmasi Dapur',
+              'confirmed'  => 'Pembayaran Berhasil — Pesanan Dikonfirmasi Dapur',
+              'processing' => 'Pembayaran Berhasil — Pesanan Sedang Dimasak!',
+              'ready'      => 'Pesanan Siap Saji!',
+              'completed'  => 'Pesanan Selesai!',
+              default      => 'Pembayaran Berhasil!',
+            };
+            $paidBannerDesc = match($order->order_status) {
+              'pending'    => 'Pembayaran Anda telah terkonfirmasi. Pesanan telah masuk ke antrian dan menunggu konfirmasi dari tim dapur.',
+              'confirmed'  => 'Pesanan Anda telah diterima oleh tim dapur dan bersiap untuk segera diproses.',
+              'processing' => 'Tim dapur kami sedang memasak dan menyiapkan hidangan Anda.',
+              'ready'      => 'Hidangan Anda sudah siap dan akan segera diantar ke meja Anda.',
+              'completed'  => 'Terima kasih telah bersantap di Kuala Seafood.',
+              default      => 'Pembayaran Anda telah terkonfirmasi.',
+            };
+          @endphp
           <div>
             <h2 style="font-family: var(--font-heading); font-size: var(--text-xs); font-weight: var(--fw-bold); color: #166534; text-transform: uppercase; letter-spacing: 0.08em; margin: 0;">
-              Pembayaran Berhasil — Pesanan Dikirim ke Dapur!
+              {{ $paidBannerTitle }}
             </h2>
             <p style="font-family: var(--font-body); font-size: var(--text-xs); color: #15803d; margin: 2px 0 0 0; line-height: var(--lh-relaxed);">
-              Pembayaran Anda telah terkonfirmasi. Tim dapur kami sedang memasak dan menyiapkan hidangan Anda.
+              {{ $paidBannerDesc }}
             </p>
           </div>
         </div>
@@ -305,12 +323,10 @@
       function triggerPay() {
         snap.pay('{{ $order->snap_token }}', {
           onSuccess: function(result) {
-            alert("Pembayaran Berhasil Dilakukan! Pesanan diteruskan ke Dapur.");
-            window.location.reload();
+            window.location.href = '{{ url('/orders/track') }}';
           },
           onPending: function(result) {
-            alert("Menunggu Pembayaran...");
-            window.location.reload();
+            window.location.href = '{{ url('/orders/track') }}';
           },
           onError: function(result) {
             alert("Pembayaran Gagal!");
@@ -326,13 +342,6 @@
       if (payButton) {
         payButton.onclick = triggerPay;
       }
-
-      // Auto trigger Midtrans Snap popup immediately on page load for Pay-First policy!
-      document.addEventListener('DOMContentLoaded', function() {
-        setTimeout(function() {
-          triggerPay();
-        }, 600);
-      });
     </script>
 
   @endif

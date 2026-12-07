@@ -170,7 +170,12 @@ class OrderController extends Controller
             return redirect('/menu')->with('error', 'Pesanan tidak ditemukan.');
         }
 
-        // Ensure snap token exists if unpaid
+        // Sync payment status directly with Midtrans API (handles localhost without webhooks)
+        if ($order->payment_status === 'unpaid') {
+            $order = $this->midtransService->checkAndSyncStatus($order);
+        }
+
+        // Ensure snap token exists if still unpaid
         if ($order->payment_status === 'unpaid' && !$order->snap_token) {
             $this->midtransService->createSnapToken($order);
             $order->refresh();
@@ -188,7 +193,12 @@ class OrderController extends Controller
             abort(403, 'Anda tidak memiliki hak akses untuk melihat pesanan ini.');
         }
 
-        // Ensure snap token exists if unpaid
+        // Sync payment status directly with Midtrans API if unpaid
+        if ($order->payment_status === 'unpaid') {
+            $order = $this->midtransService->checkAndSyncStatus($order);
+        }
+
+        // Ensure snap token exists if still unpaid
         if ($order->payment_status === 'unpaid' && !$order->snap_token) {
             $this->midtransService->createSnapToken($order);
             $order->refresh();
